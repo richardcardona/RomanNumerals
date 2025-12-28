@@ -28,38 +28,38 @@ public final class RomanNumerals {
     }
 
     /**
-     * Helper class to hold arabic numeral to roman numeral string values.
-     */
-    static class ArabicToRoman {
-        private final int numericValue;
-        private final String stringValue;
-
+         * Helper class to hold arabic numeral to roman numeral string values.
+         */
+        record ArabicToRoman(int numericValue, String stringValue) {
         /**
          * Pairs a specific arabic numeral to its roman number equivalent.
-         * @param numericValue arabic numeral value
+         *
+         * @param numericValue Arabic numeral value
          * @param stringValue  roman numeral equivalent string
          */
-        public ArabicToRoman(int numericValue, String stringValue) {
-             this.numericValue = numericValue;
-             this.stringValue = stringValue;
+        ArabicToRoman {
         }
 
-        /**
-         * arabic numeral value getter
-         * @return arabic numeral value
-         */
-        public int getNumericValue() {
-            return numericValue;
-        }
+            /**
+             * arabic numeral value getter
+             *
+             * @return Arabic numeral value
+             */
+            @Override
+            public int numericValue() {
+                return numericValue;
+            }
 
-        /**
-         *  roman numeral string getter
-         * @return roman numeral string
-         */
-        public String getStringValue() {
-            return stringValue;
+            /**
+             * roman numeral string getter
+             *
+             * @return roman numeral string
+             */
+            @Override
+            public String stringValue() {
+                return stringValue;
+            }
         }
-    }
 
     /**
      *  Converts an arabic numeral to a roman numeral string,
@@ -87,9 +87,9 @@ public final class RomanNumerals {
                 new ArabicToRoman(1, "I")
         };
         for (final ArabicToRoman convert : conversions) {
-            while (num >= convert.getNumericValue()) {
-                builder.append(convert.getStringValue());
-                num -= convert.getNumericValue();
+            while (num >= convert.numericValue()) {
+                builder.append(convert.stringValue());
+                num -= convert.numericValue();
             }
         }
         return builder.toString();

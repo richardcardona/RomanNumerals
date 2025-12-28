@@ -1,8 +1,8 @@
 /**
  * IntegerToRoman.java
- *
+ * <p>
  * Simple utility to convert integers to Roman numerals (supports 1..3999).
- *
+ * <p>
  * Example:
  *   IntegerToRoman.toRoman(1994) -> "MCMXCIV"
  */
