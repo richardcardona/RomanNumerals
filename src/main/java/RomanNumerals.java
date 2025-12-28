@@ -1,7 +1,7 @@
 /**
  *     Class converts arabic numeral to a roman numeral string
  */
-class RomanNumerals {
+public final class RomanNumerals {
 
     /**
      * Main method to test and print all roman numeral strings.
