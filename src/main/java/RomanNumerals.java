@@ -1,3 +1,5 @@
+import java.io.PrintStream;
+
 /**
  *     Class converts arabic numeral to a roman numeral string
  */
@@ -20,7 +22,7 @@ public final class RomanNumerals {
             System.out.println(converted);
             
             if (converted.length() > maxLen) {
-                maxLen = converted.length();
+                maxLen = converted.trim().length();
                 maxString = converted;
             }
         }
@@ -92,6 +94,7 @@ public final class RomanNumerals {
                 num -= convert.numericValue();
             }
         }
+        // return String.format("%15s", builder.toString());
         return builder.toString();
     }
 }
